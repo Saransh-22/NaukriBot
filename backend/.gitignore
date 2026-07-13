@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Telethon Session
+*.session
+*.session-journal
+
+# Downloads
+downloads/
+
+# Chroma DB
+chroma_db/
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite3
