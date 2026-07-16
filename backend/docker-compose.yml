@@ -46,6 +46,7 @@ services:
       - ./downloads:/app/downloads
       - ./uploads:/app/uploads
       - ./chroma_db:/app/chroma_db
+      - ./naukribot_session.session:/app/naukribot_session.session
 
 volumes:
 
