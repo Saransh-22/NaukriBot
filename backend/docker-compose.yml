@@ -1,0 +1,53 @@
+services:
+
+  postgres:
+    image: postgres:16
+
+    container_name: naukribot-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: naukribot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: YOUR_DB_PASSWORD
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+
+    build: .
+
+    container_name: naukribot-backend
+
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./downloads:/app/downloads
+      - ./uploads:/app/uploads
+      - ./chroma_db:/app/chroma_db
+      - ./naukribot_session.session:/app/naukribot_session.session
+
+volumes:
+
+  postgres_data:

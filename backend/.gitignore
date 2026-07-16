@@ -32,6 +32,9 @@ Thumbs.db
 # Downloads
 downloads/
 
+# Uploaded resumes
+uploads/
+
 # Chroma DB
 chroma_db/
 
@@ -41,3 +44,6 @@ chroma_db/
 # Database
 *.db
 *.sqlite3
+
+# Docker
+docker-compose.override.yml
