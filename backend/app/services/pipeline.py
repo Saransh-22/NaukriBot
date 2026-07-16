@@ -8,6 +8,17 @@ from app.services.resume_match import calculate_resume_match
 async def process_message(context: str):
     job = await extract_job(context)
     job["raw_message"] = context
+
+    # Skip non-placement messages
+    if not job.get("is_job", False):
+        print("❌ Not a placement opportunity. Skipping.")
+        return
+
+    # Extra safety check
+    if not job.get("company") or not job.get("role"):
+        print("❌ Incomplete placement data. Skipping.")
+        return
+
     document = f"""
 Company: {job.get("company", "")}
 Role: {job.get("role", "")}

@@ -25,6 +25,7 @@ Return ONLY JSON.
 Schema:
 
 {
+"is_job": false,
 "company":"",
 "role":"",
 "job_type":"",
@@ -49,14 +50,22 @@ Schema:
 
 Rules:
 
+1. First determine whether the message is a genuine placement opportunity,
+internship opportunity, full-time hiring, hackathon recruitment,
+or career opportunity.
+
+2. If it is a placement opportunity:
+- Set "is_job" to true.
+- Extract every field.
+
+3. If it is NOT a placement opportunity:
+- Set "is_job" to false.
+- Keep all other fields empty ("", []).
+
 Never return markdown.
-
 Never explain.
-
 Never hallucinate.
-
 Missing fields -> "" or [].
-
 Return ONLY JSON.
 """
 
