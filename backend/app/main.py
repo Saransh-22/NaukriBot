@@ -25,10 +25,11 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "https://saransh.live",
-    "https://www.saransh.live",
-],
+        "http://localhost:5173",
+        "https://naukribot.saransh.live",
+        "https://saransh.live",
+        "https://www.saransh.live",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
