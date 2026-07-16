@@ -1,22 +1,14 @@
-import json
-import traceback
-
 from app.services.llm import extract_job
 from app.services.job_service import save_job
 from app.services.duplicate import is_duplicate
+from app.services.resume_db_service import get_resume
+from app.services.resume_match import calculate_resume_match
 
 
 async def process_message(context: str):
-
-    try:
-        print("🚀 Pipeline Started")
-
-        job = await extract_job(context)
-        print("✅ LLM Finished")
-
-        job["raw_message"] = context
-
-        document = f"""
+    job = await extract_job(context)
+    job["raw_message"] = context
+    document = f"""
 Company: {job.get("company", "")}
 Role: {job.get("role", "")}
 Location: {job.get("location", "")}
@@ -24,19 +16,22 @@ Batch: {job.get("batch", "")}
 Description: {job.get("description", "")}
 """
 
-        print("✅ Document Created")
+    if is_duplicate(document):
+        return
 
-        if is_duplicate(document):
-            print("⚠️ Duplicate Job")
-            return
+    resume = await get_resume()
 
-        print("✅ Duplicate Check Passed")
+    if resume:
+        match = await calculate_resume_match(
+            resume.extracted_text,
+            job,
+        )
 
-        print(json.dumps(job, indent=4))
+        job["match_score"] = match.get("match_score", 0)
+        job["match_reason"] = match.get("reason", "")
 
-        await save_job(job)
+    else:
+        job["match_score"] = 0
+        job["match_reason"] = ""
 
-        print("✅ Saved Successfully")
-
-    except Exception:
-        traceback.print_exc()
+    await save_job(job)

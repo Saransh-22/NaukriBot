@@ -13,7 +13,6 @@ class Settings(BaseSettings):
     TELEGRAM_API_HASH: Optional[str] = None
     TELEGRAM_PHONE: Optional[str] = None
     CHROMA_COLLECTION: str = "placement_jobs"
-
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",

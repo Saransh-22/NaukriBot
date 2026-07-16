@@ -1,6 +1,6 @@
 import uuid
-from datetime import date, datetime
-from sqlalchemy import Date, DateTime, Text
+from datetime import datetime
+from sqlalchemy import Text, DateTime
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -31,7 +31,55 @@ class Job(Base):
         Text,
         default="Not Applied",
     )
+    internship_duration: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    internship_stipend: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    fte_salary: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    degrees: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    branches: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    cgpa: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    skills: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    selection_process: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    website: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
+    company_type: Mapped[str] = mapped_column(
+        Text,
+        default=""
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
+    )
+    match_score: Mapped[int] = mapped_column(
+    default=0,
+    )   
+
+    match_reason: Mapped[str] = mapped_column(
+    Text,
+    default="",
     )

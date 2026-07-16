@@ -9,10 +9,9 @@ def is_duplicate(document: str) -> bool:
         ids = result.get("ids", [[]])[0]
         if not ids:
             return False
-
         distance = result["distances"][0][0]
-        print(f"Similarity Distance : {distance}")
         return distance < 0.05
+
     except Exception:
         return False
 
