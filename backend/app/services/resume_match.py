@@ -44,7 +44,14 @@ Return ONLY valid JSON.
     )
 
     content = response.choices[0].message.content
-    content = content.replace("```json", "")
-    content = content.replace("```", "")
+    
+    import re
+    content = re.sub(r'^```json\s*', '', content, flags=re.MULTILINE)
+    content = re.sub(r'^```\s*$', '', content, flags=re.MULTILINE)
     content = content.strip()
-    return json.loads(content)
+    
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError as e:
+        print(f"JSON Decode Error in resume_match: {e}\nContent: {content}")
+        return {"match_score": 0, "reason": "Failed to parse AI response."}

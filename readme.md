@@ -5,7 +5,7 @@ NaukriBot is a full-stack placement tracker that listens to Telegram placement g
 ## What it does
 
 - Listens to a Telegram placement group and processes new messages automatically.
-- Uses Groq-hosted Llama 3.3 to extract structured job details from chat messages.
+- Uses Groq-hosted Llama 3 8B to extract structured job details from chat messages.
 - Filters out non-job messages and duplicate opportunities.
 - Stores jobs in PostgreSQL through an async FastAPI backend.
 - Supports PDF resume upload and AI-based job matching.
@@ -57,7 +57,7 @@ Create a `backend/.env` file with at least the following values:
 ```env
 DATABASE_URL=postgresql+asyncpg://postgres:YOUR_DB_PASSWORD@localhost:5432/naukribot
 GROQ_API_KEY=your_groq_api_key
-LLM_MODEL=llama-3.3-70b-versatile
+LLM_MODEL=openai/gpt-oss-120b
 TELEGRAM_API_ID=your_telegram_api_id
 TELEGRAM_API_HASH=your_telegram_api_hash
 TELEGRAM_PHONE=your_phone_number

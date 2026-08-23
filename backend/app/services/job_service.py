@@ -1,6 +1,35 @@
+from sqlalchemy import select
+from datetime import datetime, timedelta, timezone
 from app.db.database import AsyncSessionLocal
 from app.models.job import Job
 from app.services.duplicate import save_embedding
+
+
+async def check_logical_duplicate(company: str, role: str) -> bool:
+    if not company or not role:
+        return False
+    
+    # Normalize for comparison
+    comp_norm = company.strip().lower()
+    role_norm = role.strip().lower()
+    
+    async with AsyncSessionLocal() as session:
+        # Check if same company and role posted in last 14 days
+        # Using simple python filtering for normalized comparison if direct SQL isn't indexing well, 
+        # but for simplicity we will do a direct SQL query first.
+        cutoff_date = datetime.now(timezone.utc) - timedelta(days=14)
+        
+        stmt = select(Job).where(
+            Job.created_at >= cutoff_date
+        )
+        result = await session.execute(stmt)
+        recent_jobs = result.scalars().all()
+        
+        for j in recent_jobs:
+            if j.company.strip().lower() == comp_norm and j.role.strip().lower() == role_norm:
+                return True
+                
+        return False
 
 
 async def save_job(job_data: dict):
@@ -49,12 +78,5 @@ async def save_job(job_data: dict):
         session.add(job)
         await session.commit()
         await session.refresh(job)
-        document = f"""
-Company: {job.company}
-Role: {job.role}
-Location: {job.location}
-Batch: {job.batch}
-Description: {job.description}
-"""
-
-        save_embedding(str(job.id), document)
+        # Save the raw message to ChromaDB for accurate pre-extraction duplicate detection
+        save_embedding(str(job.id), job.raw_message)
